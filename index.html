@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f6">
+  <meta name="description" content="Маленький сайт-сюрприз для самой родной и любимой">
+  <title>Наша история 💕</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Marck+Script&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Навигация ===== -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo">♥ <span data-bind="herName"></span></a>
+    <nav class="nav__links">
+      <a href="#story">История</a>
+      <a href="#gallery">Фото</a>
+      <a href="#notes">Записки</a>
+      <a href="#video">Видео</a>
+      <a href="#letter">Письмо</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== Главный экран ===== -->
+    <section class="hero" id="home">
+      <div class="hero__hearts" id="hearts" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="hero__kicker reveal" data-bind="heroKicker"></p>
+        <h1 class="hero__title reveal">
+          <span class="hero__script">История</span>
+          <span class="hero__names">
+            <span data-bind="herName"></span>
+            <i class="hero__heart">♥</i>
+            <span data-bind="hisName"></span>
+          </span>
+        </h1>
+        <p class="hero__sub reveal" data-bind="heroSub"></p>
+        <a href="#story" class="btn reveal">Начать историю ↓</a>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ===== История ===== -->
+    <section class="section" id="story">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__accent">наша хроника</span>
+          <h2 class="section__title">Как всё было</h2>
+          <p class="section__sub">Маленькие моменты, из которых сложилось большое «мы»</p>
+        </header>
+        <div class="timeline" id="timeline"><!-- рендер из config.js --></div>
+
+        <!-- Обратный отсчёт до августа 2028 -->
+        <div class="countdown reveal" id="countdown">
+          <span class="section__accent">ждём этот день</span>
+          <p class="countdown__title">До нашего «снова» — <b id="cd-label">август 2028</b></p>
+          <div class="countdown__grid" id="cd-grid">
+            <div class="cd-cell"><b id="cd-days">—</b><span>дней</span></div>
+            <div class="cd-cell"><b id="cd-hours">—</b><span>часов</span></div>
+            <div class="cd-cell"><b id="cd-min">—</b><span>минут</span></div>
+            <div class="cd-cell"><b id="cd-sec">—</b><span>секунд</span></div>
+          </div>
+          <p class="countdown__note">Мы станем лучше — и будем вместе уже до конца ♥</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Галерея ===== -->
+    <section class="section section--blush" id="gallery">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__accent">наши кадры</span>
+          <h2 class="section__title">Фотографии</h2>
+          <p class="section__sub">Нажми на фото, чтобы рассмотреть поближе</p>
+        </header>
+        <div class="gallery" id="gallery-grid"><!-- рендер из config.js --></div>
+        <p class="hint reveal">✏️ Положи свои фото в папку <code>photos/</code> и пропиши имена в <code>js/config.js</code></p>
+      </div>
+    </section>
+
+    <!-- ===== Записки ===== -->
+   
+
+    <!-- ===== Видео ===== -->
+    <section class="section section--blush" id="video">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__accent">kinema love story</span>
+          <h2 class="section__title">Наш фильм</h2>
+          <p class="section__sub">Минута нашей истории — как в кино, только настоящая</p>
+        </header>
+        <div class="player reveal" id="player">
+          <video id="story-video" controls playsinline preload="metadata" poster="video/poster.jpg">
+            <source id="video-source" src="video/story.mp4" type="video/mp4">
+            Твой браузер не поддерживает видео.
+          </video>
+          <div class="player__placeholder" id="video-placeholder" hidden>
+            <img src="video/poster.jpg" alt="" class="player__poster">
+            <div class="player__card">
+              <span class="player__icon">🎬</span>
+              <h3>Сюда встанет наше видео</h3>
+              <p>Положи файл <code>video/story.mp4</code> — и плеер оживёт автоматически.<br>Пока он тут, любуйся этим закатом ♥</p>
+            </div>
+          </div>
+        </div>
+        <p class="hint reveal">🎬 Видео должно быть в формате <code>MP4</code> (до ~100 МБ для GitHub Pages), имя файла — <code>story.mp4</code></p>
+      </div>
+    </section>
+
+    <!-- ===== Письмо ===== -->
+    <section class="section" id="letter">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <span class="section__accent">несколько слов от сердца</span>
+          <h2 class="section__title">Письмо тебе</h2>
+        </header>
+        <article class="letter reveal" id="letter-card">
+          <span class="letter__quote" aria-hidden="true">”</span>
+          <div class="letter__body" id="letter-body"><!-- рендер из config.js --></div>
+          <p class="letter__sign" id="letter-sign"></p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Подвал ===== -->
+  <footer class="footer">
+    <div class="footer__heart" aria-hidden="true">♥</div>
+    <p class="footer__text">Сделано с любовью — <span data-bind="hisName"></span> для <span data-bind="herName"></span></p>
+    <p class="footer__small">наша маленькая вселенная · <span id="year"></span></p>
+  </footer>
+
+  <!-- ===== Лайтбокс ===== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lightbox-close" aria-label="Закрыть">×</button>
+    <img src="" alt="Наша фотография" id="lightbox-img">
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
